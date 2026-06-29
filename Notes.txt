@@ -1,0 +1,220 @@
+TAILWINDCSS
+1. Tailwind is a framework for CSS that adds utility classes to design websites according to our needs.
+2. To apply classes just search for the properties on the official tailwind website according to your needs.
+3. Two ways to use Tailwind CSS ---> 
+   1. CDN
+   2. CLI ---> npx @tailwindcss/cli -i ./style.css -o ./output.css --watch
+4. To apply a property to all the child classes use: [&>*]:flex
+
+COLORS
+1. Shortcut to create classes ---> element.name_of_the_classes
+2. To change the color of text ---> text-colorName-shade
+3. To change color of background ---> bg-colorName-shade
+4. No shades in white and black
+5. To apply border ---> border-2, border-colorName-shade
+6. outline ---> Adds above the border, dos not takes space, so may overlap
+7. To look at default colors ---> TailwindCss Default colors
+8. To underline ---> underline
+9. To add color to the underline ---> decoration-colorName-shade
+
+MARGIN AND PADDING
+1. To use margin and padding in tailwind in terms of percentages as well as rem & em --> [10%]
+2. % ---> of the container's width
+3. Text alignment ---> text-where
+4. For span elements top and bottom margin/padding does not work, as its display is inline, to apply ---> make the display block by just writing block in the utility class
+5. For custom padding and margin ---> [1px]
+
+WIDTH, MIN-WIDTH AND MAX-WIDTH
+1. To add width ---> w-2
+2. Max and Min width ---> max-w-3, min-w-3
+3. For the width to occupy the full screen ---> w-full
+4. For half screen ---> 1/2
+5. For 33% ---> 1/3
+6. Hover with width ---> hover:w-2xl
+
+HEIGHT, MIN-HEIGHT AND MAX-HEIGHT
+1. Same as width
+
+SIZES 
+1. To set same height and width use ---> size-50
+2. To keep the size according to the content ---> size-fit
+3. To make the size cover the entire screen ---> size-full
+
+POSITIONS
+1. To change position just write the name of the property ---> absolute
+2. Positions ---> bottom/top/left/right-0
+3. inset ---> To move the child elements away from the parent elements border
+4. To set z-index ---> z-10
+
+CONTAINER 
+1. container class in TailwindCSS is used to maintian responsiveness of a website
+2. container class by default works towards the right side, for it to work on both sides make ---> mx-auto
+3. Check for breakpoints from the official documentation provided by the TailwindCSS website
+
+BACKGROUND CLASSES 
+1. To add background images ---> style:"background-image: url(...);"
+           or 
+bg-[url(...)]
+2. To stop background image from repeating ---> bg-no-repeat 
+3. To bring the background image in the center ---> bg-center
+4. bg-contain(longer side) and bg-cover(shorter side)
+5. Gradient
+   * To set up gradient, use class ---> gradient
+   * From where do you want the gradient to start, and then end ---> bg-gradient-to-[position]
+   * Ending color set ---> to-[color]-shade
+   * Staring color ---> from-[color]-shade
+   * TailwindCSS supports only three colors by default, for third color use ---> via-[color]-shade
+   * For truly multiple colors ---> bg-[linear-gradient(to_bottom_left,_green,_yellow,_orange,_red,_purple)]"
+   * Degrees ---> 0* : b-t (start-end)
+                  90*  : l-r
+                  180* : t-b
+                  270* : r-l
+6. Box Shadow
+   * To apply shadow ---> shadow-[color]-shade shadow-[size]
+   * To apply shadow internally ---> shadow-inner
+
+FILTERS
+1. To apply blur to images and texts ---> blur-[intensity]
+2. To adjust the brightness of an image ---> brightness-[intensity]
+3. To adjust the contrast ---> contrast-[intensity]
+4. To make the image look black and white ---> grayscale-[intensity]
+5. To invert colors in an image ---> invert-[intensity]
+6. To apply hue ---> hue-rotate-[intensity]
+
+INTERACTIVITY
+1. To make a button rounded ---> rounded-[size] 
+2. To apply hover ---> hover:bg-blue-500
+3. To apply focus ---> focus:...
+4. To apply active ---> active:...
+5. Group hover ---> parent element >>> Group
+                    child element that would change by hovering on any of the elements under the parent >>> group-hover:...
+
+
+MEDIA QUERY AND BREAKPOINTS
+1. sm ---> 640px (Minimum Width)
+   md ---> 768px
+   lg ---> 1024px
+   xl ---> 1280px
+   2xl ---> 1536px
+2. To apply Media Query ---> lg:bg-green-500
+
+COLUMNS CLASS
+1. columns class ---> divides the screen into equal parts
+2. Ranges ---> columns-1 to columns-12
+               columns-3xs to columns-7xl
+3. Gap ---> gap-0
+
+FLEX 
+1. Apply to the parent element ---> flex
+2. For the flex to work column-wise ---> flex-col
+3. To reverse the order of column-wise ---> flex-col-
+4. To center elements ---> justify-centre and items-centre
+5. To make the elements go on the next line ---> flex-wrap
+6. To remove the gap between wrap lines ---> content-start
+7. To change order of child elements ---> order-1
+
+GRID 
+1. To set up grid ---> grid grid-col/row-1
+2. To set up gap between rows and columns ---> gap-1
+3. To span the columns/rows ---> col/row-span-2 (Set on the child)
+
+TRANSITION AND TRANSFORM
+1. Transition ---> Time duration (with respect to time)
+2. Transform ---> Change size, shape, position, etc.
+3. Transition ---> transition-all duration-300, transition-transform
+4. To rotate an element ---> rotate-[angle]
+5. To reduce the size of an element ---> scale-75 (scale-x-75 and scale-y-80)
+
+ANIMATION
+1. Bounce ---> animate-bounce
+2. Spin ---> animate-spin
+3. Ping ---> animate-ping
+4. Pulse ---> animate-pulse
+5. To make a circle ---> rounded-full
+
+SCREEN BREAKPOINT CUSTOMIZATION
+1. To cutomize breakpoints ---> Go to the input css file write @theme{
+   --breakpoint-sm:700px;
+}
+2. Extended Breakpoints ---> Which we make 
+                             --breakpoint-big:1300px;
+
+
+MARGIN, PADDING, AND SPACING CUSTOMIZATION
+1. To customize default padding/margin classes ---> @theme{
+   --padding/margin-10: 100px;
+}
+2. To add new class ---> --padding/margin-c-50: 50px;
+3. Same for height, width, and size
+
+DARK MODE (DARK THEME VIA SYSTEM)
+1. To apply dark mode via system ---> dark:[property]
+
+DARK MODE (DARK THEME VIA BUTTON)
+1. Add this in input css file ---> @custom-variant dark (&:where(.dark, .dark *));
+2. Make custom dark classes in your code
+3. Make a button
+4. Make a Js function ---> onclick
+5. In <html> tag add id="root"
+6. Function ---> 1. Store the element in el
+                 2. Check for the class dark, if present add light if not add dark.
+document.getElementById("root").className="dark"
+7. let, const, var
+
+DIRECTIVES
+1. In core CSS ---> at-rules
+   In Tailwind CSS ---> DIRECTIVES
+2. Directives/at-rules define how CSS should work
+3. Syntax ---> @identifier (RULE);
+4. Important directives in Tailwind CSS ---> * @tailwind -- base --> Changes the default style of an html element, components, utilities
+                                             * @layer --> Custom styling
+                                             * @apply ---> To apply Tailwind CSS classes in @layer
+
+
+CUSTOM CLASSES 
+1. Custom classes can be made using @layer components
+
+BUTTONS (LIKE BOOTSTRAP)
+1. Same as custom classes ---> @layer components{}
+
+BORDER 
+1. To set width to border ---> border-[number]
+2. To set top, bottom, left, right border ---> border-t, l, r, b
+3. To set different colors and thickness to each side
+4. To round the border on one side ---> rounded-t-full
+5. Some other rounded classes ---> rounded-sm
+6. To round corners ---> ss, se, ee, es
+7. Dashed/dotted border ---> border-dashed/dotted
+
+FONT
+1. Font family ---> Three font families are available in Tailwind CSS
+                    * font-sans
+                    * font-serif
+                    * font-mono
+2. Font Size ---> text-[size]
+3. Custom font size ---> text-[value in px]
+4. Font Weight ---> font-[type], e.g., font-thin 
+
+IMAGE GALLERY (PROJECT)
+1. Revision of previous properties
+
+CUSTOM FONT FROM GOOGLE
+1. Search for google fonts
+2. Click on @import and paste the link in input CSS file at the top
+3. Copy the value of font family
+4. In @theme define your custom variable which will be used as a utility class
+
+DROPDOWN
+1. To change the appearence of mouse pointer on an element ---> cursor-[style]
+2. To hide an element ---> use the class hidden (Does not takes up space)
+3. To show an element ---> block
+
+DIALOG BOX 
+1. To set postion of text ---> text-left
+2. ring class ---> Adds an outline to an element (outside)
+3. ring-inset ---> Adds an outline to an element (inside)
+
+GOOGLE UI CLONE 
+1. To give space ---> space-x/y-[number]
+2. Google icons
+3. <main> tag
